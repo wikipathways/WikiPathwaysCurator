@@ -93,4 +93,11 @@ public class DataNodes extends JUnitTests {
 		});
 	}
 
+	@Test
+	public void wrongWikiPathwaysID() throws Exception {
+		Assertions.assertTimeout(Duration.ofSeconds(30), () -> {
+			performAssertions(DataNodesTests.wrongWikiPathwaysID(helper, null));
+		});
+	}
+
 }

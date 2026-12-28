@@ -46,6 +46,7 @@ public class DataNodesTests {
 		assertions.addAll(unknownTypes(helper, format));
 		assertions.addAll(unknownTypes_Reactome(helper, format));
 		assertions.addAll(otherDataSource(helper, format));
+		assertions.addAll(wrongWikiPathwaysID(helper, format));
 		return assertions;
 	}
 
@@ -175,6 +176,44 @@ public class DataNodesTests {
 		}
 		assertions.add(new AssertEquals(test, 
 			0, errorCount, "The following DataNodes have a 'Other' datasource: " + errorCount, errors
+		));
+		return assertions;
+	}
+
+	public static List<IAssertion> wrongWikiPathwaysID(SPARQLHelper helper, String format) throws Exception {
+		Test test = new Test("DataNodesTests", "wrongWikiPathwaysID", "Incorrect WikiPathways identifiers", true);
+		List<IAssertion> assertions = new ArrayList<>();
+		String sparql = ResourceHelper.resourceAsString("general/allWikiPathwaysIdentifiers.rq");
+		StringMatrix table = helper.sparql(sparql);
+		assertions.add(new AssertNotNull(test, table));
+		String errors = "";
+		int errorCount = 0;
+		if (table.getRowCount() > 0) {
+			for (int i=1; i<=table.getRowCount(); i++) {
+				String identifier = table.get(i, "identifier");
+				boolean isCorrect = false;
+				if (identifier.startsWith("WP")) {
+				    try {
+					    Integer.parseInt(identifier.substring(2));
+					    isCorrect = true;
+				    } catch (NumberFormatException exception) {
+				    	System.out.println(exception.getMessage());
+				    }
+				}
+				if (!isCorrect) {
+					if ("text/markdown".equals(format)) {
+					    errors += "* " + asMarkdownLink(table.get(i, "homepage")) + " " + table.get(i, "label") +
+					    		" (" + table.get(i, "identifier") + ")\n";
+				        errorCount++;
+					} else {
+						errors += table.get(i, "homepage") + table.get(i, "label") + " (" + table.get(i, "identifier") + ")";
+				        errorCount++;
+					}
+				}
+			}
+		}
+		assertions.add(new AssertEquals(test,
+			0, errorCount, "Incorrect WikiPathways identifiers: " + errorCount, errors
 		));
 		return assertions;
 	}
