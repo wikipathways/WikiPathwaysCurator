@@ -213,7 +213,7 @@ public class DataNodesTests {
 			}
 		}
 		assertions.add(new AssertEquals(test,
-			0, errorCount, "Incorrect WikiPathways identifiers: " + errorCount, errors
+			0, errorCount, "Incorrect WikiPathways identifiers: " + errorCount, errors, format
 		));
 		return assertions;
 	}
