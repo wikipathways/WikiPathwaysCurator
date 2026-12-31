@@ -1,0 +1,31 @@
+prefix cur:     <http://vocabularies.wikipathways.org/wp#Curation:>
+prefix dcterms: <http://purl.org/dc/terms/>
+prefix gpml:    <http://vocabularies.wikipathways.org/gpml#>
+prefix wp:      <http://vocabularies.wikipathways.org/wp#>
+prefix foaf:    <http://xmlns.com/foaf/0.1/>
+
+SELECT DISTINCT ?homepage ?interaction ?mainArrowHead ?line ?lineArrowHead
+WHERE {
+  ?wppathway a wp:Pathway ;
+             wp:isAbout ?gpmlpathway ;
+             foaf:page ?homepage .
+  # a line with an anchor
+  ?interaction gpml:hasAnchor ?anchor ;
+               a gpml:Interaction ;
+               dcterms:isPartOf ?gpmlpathway ;
+               gpml:hasPoint ?mainPoint .
+  ?mainPoint gpml:arrowHead ?mainArrowHead .
+  ?anchor gpml:graphId ?anchorId .
+  # another line that is part of the same reaction: no arrow head at the anchor
+  ?anchorPoint gpml:graphRef ?anchorId ;
+               dcterms:isPartOf ?gpmlpathway ;
+               gpml:arrowHead ?anchorArrowHead .
+  ?line gpml:hasPoint ?anchorPoint , ?linePoint ;
+        a gpml:Interaction .
+  ?linePoint gpml:arrowHead ?lineArrowHead .
+  FILTER (?anchorArrowHead = "Undirected")
+  FILTER (?mainArrowHead != "Undirected" && ?lineArrowHead != "Undirected")
+  FILTER (?mainArrowHead != ?lineArrowHead)
+  MINUS { ?wppathway wp:ontologyTag cur:Homology_Converted }
+}
+ORDER BY ?homepage ?interaction ?line

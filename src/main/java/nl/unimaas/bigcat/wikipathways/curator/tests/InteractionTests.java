@@ -62,6 +62,7 @@ public class InteractionTests {
 		assertions.addAll(noProteinProteinConversions(helper, format));
 		assertions.addAll(incorrectKEGGIdentifiers(helper, format));
 		assertions.addAll(regulatedInteractionsNotInWPRDF(helper, format));
+		assertions.addAll(mixedArrowHeads(helper, format));
 		return assertions;
 	}
 
@@ -407,6 +408,38 @@ public class InteractionTests {
 		int errorCount = homepages.size();
 		assertions.add(new AssertEquals(test,
 			0, errorCount, "Regulated interactions not in the WPRDF, likely because of missing identifiers: " + errorCount, errors, format
+		));
+		return assertions;
+	}
+
+	public static List<IAssertion> mixedArrowHeads(SPARQLHelper helper, String format) throws Exception {
+		Test test = new Test("InteractionTests", "mixedArrowHeads", "Reactions with different arrowheads", true);
+		List<IAssertion> assertions = new ArrayList<>();
+		String sparql = ResourceHelper.resourceAsString("interactions/mixedArrowHeads.rq");
+		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		assertions.add(new AssertNotNull(test, table));
+		// a reaction can have more than one line with a different arrowhead
+		Map<String,String> reactions = new LinkedHashMap<>();
+		Map<String,Set<String>> lines = new HashMap<>();
+		for (int i=1; i<=table.getRowCount(); i++) {
+			String interaction = table.get(i, "interaction");
+			String homepage = table.get(i, "homepage");
+			reactions.put(interaction,
+				("text/markdown".equals(format) ? "* " + asMarkdownLink(homepage) : homepage) +
+				" interaction " + localID(interaction) + " (" + table.get(i, "mainArrowHead") + ")"
+			);
+			lines.computeIfAbsent(interaction, key -> new TreeSet<>()).add(
+				localID(table.get(i, "line")) + " (" + table.get(i, "lineArrowHead") + ")"
+			);
+		}
+		String errors = "";
+		for (String interaction : reactions.keySet()) {
+			errors += reactions.get(interaction) + " has connected interactions with another arrowhead: " +
+				String.join(", ", lines.get(interaction)) + "\n";
+		}
+		int errorCount = reactions.size();
+		assertions.add(new AssertEquals(test,
+			0, errorCount, "Reactions with different arrowheads: " + errorCount, errors, format
 		));
 		return assertions;
 	}

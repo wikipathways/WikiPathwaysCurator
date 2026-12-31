@@ -133,4 +133,12 @@ public class Interactions extends JUnitTests {
 		});
 	}
 
+	@Tag("expertCuration")
+	@Test
+	public void mixedArrowHeads() throws Exception {
+		Assertions.assertTimeout(Duration.ofSeconds(30), () -> {
+			performAssertions(InteractionTests.mixedArrowHeads(helper, null));
+		});
+	}
+
 }
