@@ -125,4 +125,12 @@ public class Interactions extends JUnitTests {
 		});
 	}
 
+	@Tag("expertCuration")
+	@Test
+	public void regulatedInteractionsNotInWPRDF() throws Exception {
+		Assertions.assertTimeout(Duration.ofSeconds(30), () -> {
+			performAssertions(InteractionTests.regulatedInteractionsNotInWPRDF(helper, null));
+		});
+	}
+
 }

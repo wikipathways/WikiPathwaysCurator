@@ -29,9 +29,11 @@ package nl.unimaas.bigcat.wikipathways.curator.tests;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
 
 import nl.unimaas.bigcat.wikipathways.curator.ResourceHelper;
 import nl.unimaas.bigcat.wikipathways.curator.SPARQLHelper;
@@ -59,6 +61,7 @@ public class InteractionTests {
 		assertions.addAll(possibleTranslocations(helper, format));
 		assertions.addAll(noProteinProteinConversions(helper, format));
 		assertions.addAll(incorrectKEGGIdentifiers(helper, format));
+		assertions.addAll(regulatedInteractionsNotInWPRDF(helper, format));
 		return assertions;
 	}
 
@@ -372,6 +375,44 @@ public class InteractionTests {
 			0, errorCount, "Unexpected protein-protein conversions: " + errorCount, errors, format
 		));
 		return assertions;
+	}
+
+	public static List<IAssertion> regulatedInteractionsNotInWPRDF(SPARQLHelper helper, String format) throws Exception {
+		Test test = new Test("InteractionTests", "regulatedInteractionsNotInWPRDF", "Regulated interactions missing in the WPRDF", true);
+		List<IAssertion> assertions = new ArrayList<>();
+		String sparql = ResourceHelper.resourceAsString("interactions/regulatedInteractionsNotInWPRDF.rq");
+		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		assertions.add(new AssertNotNull(test, table));
+		// an interaction can have more than one regulator and more than one data node without identifier
+		Map<String,String> homepages = new LinkedHashMap<>();
+		Map<String,Set<String>> regulators = new HashMap<>();
+		Map<String,Set<String>> nodes = new HashMap<>();
+		for (int i=1; i<=table.getRowCount(); i++) {
+			String interaction = table.get(i, "interaction");
+			homepages.put(interaction, table.get(i, "homepage"));
+			regulators.computeIfAbsent(interaction, key -> new TreeSet<>()).add(localID(table.get(i, "regulator")));
+			String label = table.hasColumn("label") ? table.get(i, "label") : null;
+			nodes.computeIfAbsent(interaction, key -> new TreeSet<>()).add(
+				"\"" + (label == null ? "" : label.replaceAll("\\s+", " ")) + "\" (" + localID(table.get(i, "node")) + ")"
+			);
+		}
+		String errors = "";
+		for (String interaction : homepages.keySet()) {
+			String homepage = homepages.get(interaction);
+			errors += ("text/markdown".equals(format) ? "* " + asMarkdownLink(homepage) : homepage) +
+				" interaction " + localID(interaction) +
+				", with " + String.join(", ", regulators.get(interaction)) + " connected to it" +
+				", has data nodes without identifier: " + String.join(", ", nodes.get(interaction)) + "\n";
+		}
+		int errorCount = homepages.size();
+		assertions.add(new AssertEquals(test,
+			0, errorCount, "Regulated interactions not in the WPRDF, likely because of missing identifiers: " + errorCount, errors, format
+		));
+		return assertions;
+	}
+
+	private static String localID(String iri) {
+		return iri.substring(iri.lastIndexOf('/') + 1);
 	}
 
 }

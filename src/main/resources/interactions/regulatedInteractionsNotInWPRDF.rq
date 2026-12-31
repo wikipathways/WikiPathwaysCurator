@@ -1,0 +1,32 @@
+prefix cur:     <http://vocabularies.wikipathways.org/wp#Curation:>
+prefix dcterms: <http://purl.org/dc/terms/>
+prefix gpml:    <http://vocabularies.wikipathways.org/gpml#>
+prefix wp:      <http://vocabularies.wikipathways.org/wp#>
+prefix foaf:    <http://xmlns.com/foaf/0.1/>
+
+SELECT DISTINCT ?homepage ?regulator ?interaction ?node (STR(?labelLit) AS ?label)
+WHERE {
+  ?wppathway a wp:Pathway ;
+             wp:isAbout ?gpmlpathway ;
+             foaf:page ?homepage .
+  # an interaction connected to a data node without identifier
+  ?node a gpml:DataNode ;
+        dcterms:isPartOf ?gpmlpathway ;
+        gpml:graphId ?nodeId .
+  MINUS { ?node gpml:xrefId ?xrefId . FILTER (STR(?xrefId) != "") }
+  ?point gpml:graphRef ?nodeId ;
+         dcterms:isPartOf ?gpmlpathway , ?interaction .
+  ?interaction a gpml:Interaction ;
+               gpml:hasAnchor ?anchor .
+  # another interaction, e.g. a catalysis, points to an anchor of it
+  ?anchor gpml:graphId ?anchorId .
+  ?regulatorPoint gpml:graphRef ?anchorId ;
+                  dcterms:isPartOf ?gpmlpathway , ?regulator .
+  ?regulator a gpml:Interaction .
+  OPTIONAL { ?node gpml:textlabel ?labelLit }
+  # but it is not in the WPRDF, or without participants
+  MINUS { ?wpInteraction wp:isAbout ?interaction ;
+                         wp:participants ?participant }
+  MINUS { ?wppathway wp:ontologyTag cur:Homology_Converted }
+}
+ORDER BY ?homepage ?interaction ?regulator
