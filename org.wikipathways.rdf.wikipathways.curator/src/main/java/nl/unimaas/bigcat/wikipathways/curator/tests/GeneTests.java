@@ -41,7 +41,7 @@ import nl.unimaas.bigcat.wikipathways.curator.assertions.Test;
 
 public class GeneTests {
 
-	private static final Map<String,String> deprecated = BridgeDbTiwidReader.parseCSV("tiwid/hgnc.csv");
+	private static final Map<String,String> deprecated = BridgeDbTiwidReader.parseTSV("tiwid/hgnc.csv"); // tab-separated, despite the extension
 
 	public static List<IAssertion> all(SPARQLHelper helper, String format) throws Exception {
 		List<IAssertion> assertions = new ArrayList<>();
