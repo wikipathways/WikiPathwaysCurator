@@ -26,6 +26,8 @@
  */
 package nl.unimaas.bigcat.wikipathways.curator.tests;
 
+import static nl.unimaas.bigcat.wikipathways.curator.MarkdownHelper.asMarkdownLink;
+
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -401,11 +403,6 @@ public class GeneralTests {
 			0, table.getRowCount(), "Number of graphical items with the comment \"Type your comment here\": " + table.getRowCount(), errors, format
 		));
 		return assertions;
-	}
-
-	private static String asMarkdownLink(String url) {
-		if (url.startsWith("http://classic.wikipathways.org/")) url = url.replace("_rr","_r"); // yeah, silly workaround
-		return "[" + url + "](" + url + ")";
 	}
 
 }

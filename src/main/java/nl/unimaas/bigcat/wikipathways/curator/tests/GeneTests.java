@@ -225,9 +225,4 @@ public class GeneTests {
 		return assertions;
 	}
 
-	private static String asMarkdownLink(String url) {
-		if (url.startsWith("http://classic.wikipathways.org/")) url = url.replace("_rr","_r"); // yeah, silly workaround
-		return "[" + url + "](" + url + ")";
-	}
-
 }

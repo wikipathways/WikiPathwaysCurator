@@ -26,6 +26,8 @@
  */
 package nl.unimaas.bigcat.wikipathways.curator.tests;
 
+import static nl.unimaas.bigcat.wikipathways.curator.MarkdownHelper.asMarkdownLink;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -189,10 +191,6 @@ public class EnsemblTests {
 			0, table.getRowCount(), "Ensembl identifiers for wrong species for a fruit fly pathway: " + table.getRowCount(), errors, format
 		));
 		return assertions;
-	}
-
-	private static String asMarkdownLink(String url) {
-		return "[" + url + "](" + url + ")";
 	}
 
 }

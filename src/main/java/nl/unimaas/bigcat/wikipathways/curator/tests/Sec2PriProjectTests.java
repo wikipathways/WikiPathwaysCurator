@@ -26,6 +26,8 @@
  */
 package nl.unimaas.bigcat.wikipathways.curator.tests;
 
+import static nl.unimaas.bigcat.wikipathways.curator.MarkdownHelper.asMarkdownLink;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -122,11 +124,6 @@ public class Sec2PriProjectTests {
 			0, errorCount, "Old HGNC Accession numbers detected: " + errorCount, errors, format
 		));
 		return assertions;
-	}
-
-	private static String asMarkdownLink(String url) {
-		if (url.startsWith("http://classic.wikipathways.org/")) url = url.replace("_rr","_r"); // yeah, silly workaround
-		return "[" + url + "](" + url + ")";
 	}
 
 	public static List<IAssertion> outdatedNCBIIdentifiers(SPARQLHelper helper, String format) throws Exception {

@@ -26,6 +26,8 @@
  */
 package nl.unimaas.bigcat.wikipathways.curator.tests;
 
+import static nl.unimaas.bigcat.wikipathways.curator.MarkdownHelper.asMarkdownLink;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -192,11 +194,6 @@ public class UniProtTests {
 			0, errorCount, "Potentially imprecise UniProt identifier: " + errorCount, errors, format
 		));
 		return assertions;
-	}
-
-	private static String asMarkdownLink(String url) {
-		if (url.startsWith("http://classic.wikipathways.org/")) url = url.replace("_rr","_r"); // yeah, silly workaround
-		return "[" + url + "](" + url + ")";
 	}
 
 }
