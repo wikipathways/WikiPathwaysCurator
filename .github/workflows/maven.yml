@@ -2,9 +2,12 @@ name: Java CI with Maven
 
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
   pull_request:
-    branches: [ master ]
+    branches: [ main ]
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -16,10 +19,30 @@ jobs:
     name: Java ${{ matrix.java }}
 
     steps:
-    - uses: actions/checkout@v2
-    - name: Set up Java
-      uses: actions/setup-java@v1
+    - uses: actions/checkout@v7
+    - name: Check out org.pathvisio.io.rdf
+      uses: actions/checkout@v7
       with:
+        repository: egonw/org.pathvisio.io.rdf
+        path: org.pathvisio.io.rdf
+    - name: Set up Java
+      uses: actions/setup-java@v6
+      with:
+        distribution: 'temurin'
         java-version: ${{ matrix.java }}
-    - name: Build with Maven
-      run: mvn -Dmaven.test.skip=true clean install
+        cache: 'maven'
+    # not available from Maven Central, but needed to convert the GPML files of the tests
+    - name: Install org.pathvisio.io.rdf
+      run: mvn -B -f org.pathvisio.io.rdf/org.pathvisio.io.rdf/pom.xml install -DskipTests
+    # only the curator itself, because the junit module needs the WikiPathways RDF
+    - name: Build and test with Maven
+      run: mvn -B clean install -pl org.wikipathways.rdf.wikipathways.curator -am
+    - name: Report the test results
+      uses: mikepenz/action-junit-report@v6
+      if: ${{ !cancelled() }}
+      with:
+        report_paths: 'org.wikipathways.rdf.wikipathways.curator/target/surefire-reports/TEST-*.xml'
+        annotate_only: true
+        detailed_summary: true
+        include_passed: true
+        require_tests: true
