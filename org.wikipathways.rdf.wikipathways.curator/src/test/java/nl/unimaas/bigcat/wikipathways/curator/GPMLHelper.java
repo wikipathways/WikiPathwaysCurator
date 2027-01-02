@@ -43,7 +43,7 @@ public class GPMLHelper {
 	 * reports, this is the WPRDF and GPMLRDF together. BridgeDb is not used, so the RDF does not
 	 * have identifier mappings.
 	 *
-	 * @param resource  the GPML file, e.g. "EnsemblTests/wrongEnsemblIDForFruitFlySpecies_pass.gpml"
+	 * @param resource  the GPML file, e.g. "EnsemblTests/wrongEnsemblIDForFruitFlySpecies/pass.gpml"
 	 * @throws Exception when the file is missing or not valid according to the GPML XML Schema
 	 */
 	public static SPARQLHelper loadGPML(String resource) throws Exception {

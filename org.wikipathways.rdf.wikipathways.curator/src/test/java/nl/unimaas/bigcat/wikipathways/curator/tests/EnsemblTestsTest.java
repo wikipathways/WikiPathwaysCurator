@@ -46,7 +46,7 @@ public class EnsemblTestsTest {
 
 	@Test
 	public void outdatedIdentifiers_pass() throws Exception {
-		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/outdatedIdentifiers_pass.gpml");
+		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/outdatedIdentifiers/pass.gpml");
 		List<IAssertion> assertions = EnsemblTests.outdatedIdentifiers(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
@@ -55,7 +55,7 @@ public class EnsemblTestsTest {
 
 	@Test
 	public void outdatedIdentifiers_fail() throws Exception {
-		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/outdatedIdentifiers_fail.gpml");
+		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/outdatedIdentifiers/fail.gpml");
 		List<IAssertion> assertions = EnsemblTests.outdatedIdentifiers(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
@@ -65,7 +65,7 @@ public class EnsemblTestsTest {
 
 	@Test
 	public void wrongEnsemblIDForHumanSpecies_pass() throws Exception {
-		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForHumanSpecies_pass.gpml");
+		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForHumanSpecies/pass.gpml");
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForHumanSpecies(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
@@ -74,7 +74,7 @@ public class EnsemblTestsTest {
 
 	@Test
 	public void wrongEnsemblIDForHumanSpecies_fail() throws Exception {
-		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForHumanSpecies_fail.gpml");
+		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForHumanSpecies/fail.gpml");
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForHumanSpecies(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
@@ -84,7 +84,7 @@ public class EnsemblTestsTest {
 
 	@Test
 	public void wrongEnsemblIDForRatSpecies_pass() throws Exception {
-		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForRatSpecies_pass.gpml");
+		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForRatSpecies/pass.gpml");
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForRatSpecies(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
@@ -93,7 +93,7 @@ public class EnsemblTestsTest {
 
 	@Test
 	public void wrongEnsemblIDForRatSpecies_fail() throws Exception {
-		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForRatSpecies_fail.gpml");
+		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForRatSpecies/fail.gpml");
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForRatSpecies(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
@@ -102,7 +102,7 @@ public class EnsemblTestsTest {
 
 	@Test
 	public void wrongEnsemblIDForCowSpecies_pass() throws Exception {
-		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForCowSpecies_pass.gpml");
+		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForCowSpecies/pass.gpml");
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForCowSpecies(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
@@ -111,7 +111,7 @@ public class EnsemblTestsTest {
 
 	@Test
 	public void wrongEnsemblIDForCowSpecies_fail() throws Exception {
-		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForCowSpecies_fail.gpml");
+		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForCowSpecies/fail.gpml");
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForCowSpecies(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
@@ -120,7 +120,7 @@ public class EnsemblTestsTest {
 
 	@Test
 	public void wrongEnsemblIDForMouseSpecies_pass() throws Exception {
-		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForMouseSpecies_pass.gpml");
+		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForMouseSpecies/pass.gpml");
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForMouseSpecies(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
@@ -129,7 +129,7 @@ public class EnsemblTestsTest {
 
 	@Test
 	public void wrongEnsemblIDForMouseSpecies_fail() throws Exception {
-		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForMouseSpecies_fail.gpml");
+		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForMouseSpecies/fail.gpml");
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForMouseSpecies(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
@@ -139,7 +139,7 @@ public class EnsemblTestsTest {
 
 	@Test
 	public void wrongEnsemblIDForFruitFlySpecies_pass() throws Exception {
-		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForFruitFlySpecies_pass.gpml");
+		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForFruitFlySpecies/pass.gpml");
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForFruitFlySpecies(helper, null);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
@@ -148,7 +148,7 @@ public class EnsemblTestsTest {
 
 	@Test
 	public void wrongEnsemblIDForFruitFlySpecies_fail() throws Exception {
-		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForFruitFlySpecies_fail.gpml");
+		SPARQLHelper helper = GPMLHelper.loadGPML("EnsemblTests/wrongEnsemblIDForFruitFlySpecies/fail.gpml");
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForFruitFlySpecies(helper, null);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
