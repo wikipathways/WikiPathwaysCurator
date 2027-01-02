@@ -11,19 +11,10 @@
   <artifactId>wikipathways.curator</artifactId>
 
   <properties>
-    <junit5.jupiter.version>5.10.1</junit5.jupiter.version>
-    <junit5.excludeGroups>outdated,allonly</junit5.excludeGroups>
-    <junit5.groups></junit5.groups>
     <jena.version>4.10.0</jena.version>
   </properties>
 
   <dependencies>
-    <dependency>
-      <groupId>org.junit.jupiter</groupId>
-      <artifactId>junit-jupiter-engine</artifactId>
-      <version>${junit5.jupiter.version}</version>
-      <scope>test</scope>
-    </dependency>
     <dependency>
       <groupId>org.apache.jena</groupId>
       <artifactId>apache-jena-libs</artifactId>
@@ -49,34 +40,6 @@
 
   <build>
     <plugins>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.10.1</version>
-        <configuration>
-          <showDeprecation>true</showDeprecation>
-          <showWarnings>true</showWarnings>
-          <fork>true</fork>
-          <source>11</source>
-          <target>11</target>
-        </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.0.0-M7</version>
-        <configuration>
-          <reportsDirectory>${project.build.directory}/${report.directory}</reportsDirectory>
-          <forkCount>0</forkCount>
-          <parallel>none</parallel>
-          <argLine>-Xms2G -Xmx8G -server -DSUBSETPREFIX=${SUBSETPREFIX} -DOPSWPRDF=${OPSWPRDF} -DSPARQLEP=${SPARQLEP}</argLine>
-          <includes>
-            <include>**/*.java</include>
-          </includes>
-          <groups>${junit5.groups}</groups>
-          <excludedGroups>${junit5.excludeGroups}</excludedGroups>
-        </configuration>
-      </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-shade-plugin</artifactId>
