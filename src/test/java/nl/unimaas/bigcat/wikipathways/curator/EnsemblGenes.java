@@ -88,4 +88,11 @@ public class EnsemblGenes extends JUnitTests {
 		});
 	}
 
+	@Test
+	public void wrongEnsemblIDForFruitFlySpecies() throws Exception {
+		Assertions.assertTimeout(Duration.ofSeconds(50), () -> {
+			performAssertions(EnsemblTests.wrongEnsemblIDForFruitFlySpecies(helper, null));
+		});
+	}
+
 }

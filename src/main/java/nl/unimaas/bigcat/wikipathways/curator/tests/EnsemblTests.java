@@ -44,13 +44,14 @@ public class EnsemblTests {
 
 	private static final Map<String,String> deprecated = BridgeDbTiwidReader.parseCSV("tiwid/ensembl.csv");
 	
-	public static List<IAssertion> all(SPARQLHelper helper) throws Exception {
+	public static List<IAssertion> all(SPARQLHelper helper, String format) throws Exception {
 		List<IAssertion> assertions = new ArrayList<>();
 		assertions.addAll(outdatedIdentifiers(helper));
 		assertions.addAll(wrongEnsemblIDForHumanSpecies(helper));
 		assertions.addAll(wrongEnsemblIDForRatSpecies(helper));
 		assertions.addAll(wrongEnsemblIDForCowSpecies(helper));
 		assertions.addAll(wrongEnsemblIDForMouseSpecies(helper));
+		assertions.addAll(wrongEnsemblIDForFruitFlySpecies(helper, format));
 		return assertions;
 	}
 
@@ -165,6 +166,33 @@ public class EnsemblTests {
 			0, errorCount, "Ensembl identifiers for wrong species for a mouse pathway: " + errorCount, errors
 		));
 		return assertions;
+	}
+
+	public static List<IAssertion> wrongEnsemblIDForFruitFlySpecies(SPARQLHelper helper, String format) throws Exception {
+		Test test = new Test("EnsemblTests", "wrongEnsemblIDForFruitFlySpecies",
+			"Ensembl identifiers for the wrong species in a fruit fly pathway", true);
+		List<IAssertion> assertions = new ArrayList<>();
+		String sparql = ResourceHelper.resourceAsString("genes/ensemblGenesWrongSpecies_FruitFly.rq");
+		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		assertions.add(new AssertNotNull(test, table));
+		String errors = "";
+		for (int i=1; i<=table.getRowCount(); i++) {
+			if ("text/markdown".equals(format)) {
+				errors += "* " + asMarkdownLink(table.get(i, "homepage")) + " " + table.get(i, "label") +
+						" (" + table.get(i, "identifier") + ")\n";
+			} else {
+				errors += table.get(i, "homepage") + " -> " + table.get(i, "label") +
+						", " + table.get(i, "identifier") + "\n ";
+			}
+		}
+		assertions.add(new AssertEquals(test,
+			0, table.getRowCount(), "Ensembl identifiers for wrong species for a fruit fly pathway: " + table.getRowCount(), errors, format
+		));
+		return assertions;
+	}
+
+	private static String asMarkdownLink(String url) {
+		return "[" + url + "](" + url + ")";
 	}
 
 }
