@@ -26,17 +26,29 @@
  */
 package nl.unimaas.bigcat.wikipathways.curator;
 
+import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.xml.XMLConstants;
+import javax.xml.transform.stream.StreamSource;
+import javax.xml.validation.SchemaFactory;
+import javax.xml.validation.Validator;
 
 import org.apache.jena.rdf.model.Model;
 import org.bridgedb.DataSource;
 import org.bridgedb.IDMapperStack;
 import org.bridgedb.Xref;
 import org.bridgedb.file.IDMapperText;
+import org.junit.jupiter.api.Assertions;
 import org.pathvisio.io.rdf.utils.Utils;
 import org.pathvisio.io.rdf.wp.Convertor;
 import org.pathvisio.libgpml.model.PathwayModel;
+import org.xml.sax.ErrorHandler;
+import org.xml.sax.SAXParseException;
 
 /**
  * Helper class to run curation tests on the RDF for a single GPML file.
@@ -49,7 +61,8 @@ public class GPMLHelper {
 	 * have identifier mappings. Use {@link #loadGPML(String, String)} for tests that need those.
 	 *
 	 * @param resource  the GPML file, e.g. "EnsemblTests/wrongEnsemblIDForFruitFlySpecies/pass.gpml"
-	 * @throws Exception when the file is missing or not valid according to the GPML XML Schema
+	 * @throws AssertionError when the file is not valid according to the GPML XML Schema
+	 * @throws Exception when the file is missing or cannot be converted
 	 */
 	public static SPARQLHelper loadGPML(String resource) throws Exception {
 		PathwayModel pathway = readGPML(resource);
@@ -64,7 +77,8 @@ public class GPMLHelper {
 	 *
 	 * @param resource  the GPML file
 	 * @param mappings  the mapping file, e.g. "GeneTests/genesWithoutEnsemblMapping/mappings.tsv"
-	 * @throws Exception when a file is missing or the GPML is not valid according to the GPML XML Schema
+	 * @throws AssertionError when the GPML is not valid according to the GPML XML Schema
+	 * @throws Exception when a file is missing or cannot be converted
 	 */
 	public static SPARQLHelper loadGPML(String resource, String mappings) throws Exception {
 		PathwayModel pathway = readGPML(resource);
@@ -84,14 +98,54 @@ public class GPMLHelper {
 	}
 
 	private static PathwayModel readGPML(String resource) throws Exception {
-		PathwayModel pathway = new PathwayModel();
+		byte[] gpml = null;
 		try (InputStream gpmlStream = GPMLHelper.class.getClassLoader().getResourceAsStream(resource)) {
 			if (gpmlStream == null) throw new IllegalArgumentException("GPML file not found: " + resource);
-			pathway.readFromXml(gpmlStream, true); // true: validate against the XML Schema
+			gpml = gpmlStream.readAllBytes();
 		}
+		assertValidGPML(resource, gpml);
+
+		PathwayModel pathway = new PathwayModel();
+		pathway.readFromXml(new ByteArrayInputStream(gpml), false); // false: already validated
 		DataSource wpSource = DataSource.register("Wp", "WikiPathways").asDataSource();
 		pathway.getPathway().setXref(new Xref("WP1", wpSource));
 		return pathway;
+	}
+
+	/**
+	 * Asserts that the GPML is valid according to the XML Schema of its GPML version, which comes
+	 * with libGPML. The message of the failing assertion lists all problems, with line numbers.
+	 */
+	private static void assertValidGPML(String resource, byte[] gpml) throws Exception {
+		String version = new String(gpml, StandardCharsets.UTF_8).contains("http://pathvisio.org/GPML/2021")
+			? "GPML2021" : "GPML2013a";
+		URL xsd = PathwayModel.class.getClassLoader().getResource(version + ".xsd");
+		Assertions.assertNotNull(xsd, "XML Schema not found: " + version + ".xsd");
+		Validator validator = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI)
+			.newSchema(xsd).newValidator();
+
+		List<String> problems = new ArrayList<>();
+		validator.setErrorHandler(new ErrorHandler() {
+			@Override
+			public void warning(SAXParseException exception) {} // does not make the GPML invalid
+			@Override
+			public void error(SAXParseException exception) {
+				problems.add("line " + exception.getLineNumber() + ": " + exception.getMessage());
+			}
+			@Override
+			public void fatalError(SAXParseException exception) throws SAXParseException {
+				error(exception);
+				throw exception; // not well-formed, so the rest cannot be read
+			}
+		});
+		try {
+			validator.validate(new StreamSource(new ByteArrayInputStream(gpml)));
+		} catch (SAXParseException exception) {
+			// already in the list of problems
+		}
+		if (!problems.isEmpty()) {
+			Assertions.fail(resource + " is not valid " + version + ":\n" + String.join("\n", problems));
+		}
 	}
 
 	private static SPARQLHelper asRDF(PathwayModel pathway, Convertor wpConvertor) {
