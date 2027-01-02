@@ -88,7 +88,7 @@ public class EnsemblTestsTest {
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForRatSpecies(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
-		assertEquals(0, assertions.get(1).getValue());
+		assertEquals(0, assertions.get(1).getValue(), assertions.get(1).getDetails());
 	}
 
 	@Test
@@ -97,7 +97,8 @@ public class EnsemblTestsTest {
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForRatSpecies(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
-		assertEquals(1, assertions.get(1).getValue());
+		assertEquals(1, assertions.get(1).getValue(), assertions.get(1).getDetails());
+		assertTrue(assertions.get(1).getDetails().contains("ENSG00000141510"), assertions.get(1).getDetails());
 	}
 
 	@Test
@@ -106,7 +107,7 @@ public class EnsemblTestsTest {
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForCowSpecies(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
-		assertEquals(0, assertions.get(1).getValue());
+		assertEquals(0, assertions.get(1).getValue(), assertions.get(1).getDetails());
 	}
 
 	@Test
@@ -115,7 +116,8 @@ public class EnsemblTestsTest {
 		List<IAssertion> assertions = EnsemblTests.wrongEnsemblIDForCowSpecies(helper);
 		assertEquals(2, assertions.size());
 		assertNotNull(assertions.get(0).getValue());
-		assertEquals(1, assertions.get(1).getValue());
+		assertEquals(1, assertions.get(1).getValue(), assertions.get(1).getDetails());
+		assertTrue(assertions.get(1).getDetails().contains("ENSG00000141510"), assertions.get(1).getDetails());
 	}
 
 	@Test

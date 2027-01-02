@@ -118,8 +118,13 @@ public class EnsemblTests {
 		String sparql = ResourceHelper.resourceAsString("genes/ensemblGenesWrongSpecies_Rat.rq");
 		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
+		String errors = "";
+		for (int i=1; i<=table.getRowCount(); i++) {
+			errors += table.get(i, "homepage") + " -> " + table.get(i, "label") +
+					", " + table.get(i, "identifier") + "\n ";
+		}
 		assertions.add(new AssertEquals(test, 
-			0, table.getRowCount(), "Ensembl identifiers for wrong species for a rat pathway: " + table.getRowCount()
+			0, table.getRowCount(), "Ensembl identifiers for wrong species for a rat pathway: " + table.getRowCount(), errors
 		));
 		return assertions;
 	}
@@ -130,8 +135,13 @@ public class EnsemblTests {
 		String sparql = ResourceHelper.resourceAsString("genes/ensemblGenesWrongSpecies_Cow.rq");
 		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
+		String errors = "";
+		for (int i=1; i<=table.getRowCount(); i++) {
+			errors += table.get(i, "homepage") + " -> " + table.get(i, "label") +
+					", " + table.get(i, "identifier") + "\n ";
+		}
 		assertions.add(new AssertEquals(test, 
-			0, table.getRowCount(), "Ensembl identifiers for wrong species for a cow pathway: " + table.getRowCount()
+			0, table.getRowCount(), "Ensembl identifiers for wrong species for a cow pathway: " + table.getRowCount(), errors
 		));
 		return assertions;
 	}
