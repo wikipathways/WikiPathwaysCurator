@@ -6,6 +6,13 @@ on:
     branches: [ main ]
     paths:
       - 'docs/**'
+  # used by docs-examples.yml, after it changed the documentation
+  workflow_call:
+    inputs:
+      ref:
+        description: 'The commit with the changed documentation'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -27,6 +34,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
+      with:
+        ref: ${{ inputs.ref }} # empty, so the pushed commit, unless called by docs-examples.yml
     - name: Set up GitHub Pages
       uses: actions/configure-pages@v6
     - name: Convert the Markdown with Jekyll

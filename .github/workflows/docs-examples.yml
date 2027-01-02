@@ -1,0 +1,57 @@
+name: Update the examples in the docs
+
+# only when the GPML files of the unit tests change
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'org.wikipathways.rdf.wikipathways.curator/src/test/resources/**.gpml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-examples
+  cancel-in-progress: false
+
+jobs:
+  update:
+
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.commit.outputs.commit }}
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: main # the latest version, also when there were newer commits in the meantime
+    - name: Update the examples
+      run: python3 .github/scripts/update_docs_examples.py
+    - name: Commit the changes
+      id: commit
+      run: |
+        git add docs
+        if git diff --cached --quiet; then
+          echo "The examples are up to date"
+          exit 0
+        fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git commit -m "Updated the examples in the docs"
+        git push origin HEAD:main
+        echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # a commit by a GitHub Action does not start other actions, so deploy the changed docs from here
+  deploy:
+
+    needs: update
+    if: ${{ needs.update.outputs.commit != '' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: ${{ needs.update.outputs.commit }}
