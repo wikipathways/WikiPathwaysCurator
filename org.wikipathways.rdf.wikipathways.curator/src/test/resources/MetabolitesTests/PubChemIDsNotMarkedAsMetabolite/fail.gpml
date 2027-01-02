@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Pathway xmlns="http://pathvisio.org/GPML/2013a" Name="Minimal human pathway" Organism="Homo sapiens">
+  <Graphics BoardWidth="200.0" BoardHeight="100.0" />
+  <DataNode TextLabel="Pyruvic acid" GraphId="a1" Type="GeneProduct">
+    <Graphics CenterX="100.0" CenterY="50.0" Width="80.0" Height="20.0" />
+    <Xref Database="PubChem-compound" ID="1060" />
+  </DataNode>
+  <InfoBox CenterX="0.0" CenterY="0.0" />
+</Pathway>
