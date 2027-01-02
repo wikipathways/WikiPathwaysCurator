@@ -131,20 +131,20 @@ have such a page yet.
 ## MetabolitesTests
 
 * `achiralAminoAcids`: [Identifier used of a amino acid with undefined stereochemistry](MetabolitesTests/achiralAminoAcids.md)
-* `casNumbersNotMarkedAsMetabolite`
-* `ChEBIIDsNotMarkedAsMetabolite`
-* `chemspiderIDsNotMarkedAsMetabolite`
-* `HMDBIDsNotMarkedAsMetabolite`
-* `KEGGIDsNotMarkedAsMetabolite`
-* `metaboliteAlsoOtherType`
-* `metabolitesWithAnEnsembleID`
-* `metabolitesWithAnEntrezGeneID`
+* `casNumbersNotMarkedAsMetabolite`: [CAS identifier for a data node that is not a metabolite](MetabolitesTests/casNumbersNotMarkedAsMetabolite.md)
+* `ChEBIIDsNotMarkedAsMetabolite`: [ChEBI identifier for a data node that is not a metabolite](MetabolitesTests/ChEBIIDsNotMarkedAsMetabolite.md)
+* `chemspiderIDsNotMarkedAsMetabolite`: [ChemSpider identifier for a data node that is not a metabolite](MetabolitesTests/chemspiderIDsNotMarkedAsMetabolite.md)
+* `HMDBIDsNotMarkedAsMetabolite`: [HMDB identifier for a data node that is not a metabolite](MetabolitesTests/HMDBIDsNotMarkedAsMetabolite.md)
+* `KEGGIDsNotMarkedAsMetabolite`: [KEGG Compound identifier for a data node that is not a metabolite](MetabolitesTests/KEGGIDsNotMarkedAsMetabolite.md)
+* `metaboliteAlsoOtherType`: [ChEBI identifier for a data node with another type](MetabolitesTests/metaboliteAlsoOtherType.md)
+* `metabolitesWithAnEnsembleID`: [Metabolite with an Ensembl identifier](MetabolitesTests/metabolitesWithAnEnsembleID.md)
+* `metabolitesWithAnEntrezGeneID`: [Metabolite with an NCBI Gene identifier](MetabolitesTests/metabolitesWithAnEntrezGeneID.md)
 * `metabolitesWithDbButNoIdentifier`
 * `metabolitesWithIdentifierButNoDb`
-* `PubChemIDsNotMarkedAsMetabolite`
-* `PubChemIDsNotNumbers`
-* `PubChemSubstanceIDsNotMarkedAsMetabolite`
-* `PubChemSubstanceIDsNotNumbers`
+* `PubChemIDsNotMarkedAsMetabolite`: [PubChem Compound identifier for a data node that is not a metabolite](MetabolitesTests/PubChemIDsNotMarkedAsMetabolite.md)
+* `PubChemIDsNotNumbers`: [PubChem Compound identifier is not a number](MetabolitesTests/PubChemIDsNotNumbers.md)
+* `PubChemSubstanceIDsNotMarkedAsMetabolite`: [PubChem Substance identifier for a data node that is not a metabolite](MetabolitesTests/PubChemSubstanceIDsNotMarkedAsMetabolite.md)
+* `PubChemSubstanceIDsNotNumbers`: [PubChem Substance identifier is not a number](MetabolitesTests/PubChemSubstanceIDsNotNumbers.md)
 * `tooManyInChIKeys`: [Too many InChIKeys for the used identifier](MetabolitesTests/tooManyInChIKeys.md)
 
 ## MetaboliteStructureTests
