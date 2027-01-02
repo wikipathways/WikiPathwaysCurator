@@ -58,7 +58,7 @@ public class GeneTests {
 		Test test = new Test("GeneTests", "entrezGeneIdentifiersNotNumber", "NCBI Gene identifier is not an integer", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/allEntrezGenesIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -90,7 +90,7 @@ public class GeneTests {
 		Test test = new Test("GeneTests", "affyProbeIdentifiersNotCorrect");
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/allAffyProbeIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -125,7 +125,7 @@ public class GeneTests {
 		// Getting the data
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/allHGNCIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -150,7 +150,7 @@ public class GeneTests {
 		Test test = new Test("GeneTests", "numericHGNCIDs");
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/allHGNCIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -180,7 +180,7 @@ public class GeneTests {
 		Test test = new Test("GeneTests", "nonNumericHGNCAccessionNumbers");
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/allHGNCAccessionNumbers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -208,7 +208,7 @@ public class GeneTests {
 		Test test = new Test("GeneTests", "genesWithoutEnsemblMapping", "Genes with identifier but no Ensembl identifier mapping", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/allGenesWithoutEnsemblMapping.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;

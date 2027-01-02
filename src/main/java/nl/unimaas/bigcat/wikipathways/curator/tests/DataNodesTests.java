@@ -56,7 +56,7 @@ public class DataNodesTests {
 		Test test = new Test("DataNodesTests", "dataNodesWithoutIdentifier", "Data nodes without an identifier", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("missing/dataNodesWithoutIdentifier.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -84,7 +84,7 @@ public class DataNodesTests {
 		Test test = new Test("DataNodesTests", "unknownTypes_knownDatasource", "Data nodes with type 'Unknown'", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("missing/unknownTypeKnownDatasource.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -109,7 +109,7 @@ public class DataNodesTests {
 		Test test = new Test("DataNodesTests", "unknownTypes_Reactome");
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("missing/unknownType_Reactome.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -131,7 +131,7 @@ public class DataNodesTests {
 		Test test = new Test("DataNodesTests", "unknownTypes", "Datanodes of unknown type", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("missing/unknownType.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -159,7 +159,7 @@ public class DataNodesTests {
 		Test test = new Test("DataNodesTests", "otherDataSource");
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("missing/dataNodesOtherDataSource.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;

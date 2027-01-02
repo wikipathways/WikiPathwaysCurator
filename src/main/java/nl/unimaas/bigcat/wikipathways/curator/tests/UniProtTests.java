@@ -70,7 +70,7 @@ public class UniProtTests {
 		Test test = new Test("UniProtTests", "outdatedIdentifiers");
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("proteins/allUniProtIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -94,7 +94,7 @@ public class UniProtTests {
 		Test test = new Test("UniProtTests", "deletedIdentifiers");
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("proteins/allUniProtIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -118,7 +118,7 @@ public class UniProtTests {
 		Test test = new Test("UniProtTests", "unreviewedIdentifiers", "Unreviewed UniProtKB identifiers", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("proteins/allUniProtIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -149,7 +149,7 @@ public class UniProtTests {
 		Test test = new Test("UniProtTests", "incorrectIdentifiers");
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("proteins/allUniProtIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -173,7 +173,7 @@ public class UniProtTests {
 		Test test = new Test("UniProtTests", "allP62805", "P62805 matches 14 genes", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("proteins/allUniProtP62805.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;

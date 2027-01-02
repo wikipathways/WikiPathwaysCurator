@@ -69,7 +69,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "water", "Water chemical formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/water.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -90,7 +90,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "calcium", "Calcium chemical formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/calcium.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -111,7 +111,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "hydron", "Hydron chemical formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/hydron.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -132,7 +132,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "potassium", "Potassium chemical formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/potassium.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -153,7 +153,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "sodium", "Sodium chemical formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/sodium.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -174,7 +174,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "carbondioxide", "The carbon dioxide chemical formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/carbondioxide.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -195,7 +195,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "ozone", "The ozone chemical formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/ozone.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -216,7 +216,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "oxygen", "The oxygen chemical formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/oxygen.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -237,7 +237,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "iron2", "The iron ion formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/iron2.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -258,7 +258,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "iron3", "The iron ion formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/iron3.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -279,7 +279,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "copper", "The copper ion formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/copper.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -300,7 +300,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "copper2", "The copper ion formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/copper2.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -321,7 +321,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "manganese", "The manganese ion formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/manganese.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -342,7 +342,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "magnesium", "The magnesium ion formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/magnesium.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -363,7 +363,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "ammonia", "The ammonia formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/ammonia.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -384,7 +384,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "ammonium", "The ammonium formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/ammonium.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -405,7 +405,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "chloride", "The chloride ion formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/chloride.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -426,7 +426,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "bicarbonate", "The bicarbonate ion formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/bicarbonate.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -448,7 +448,7 @@ public class UnicodeTests {
 		Test test = new Test("UnicodeTests", "nitrate", "The nitrate ion formula can use Unicode", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("metabolite/unicode/nitrate.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();

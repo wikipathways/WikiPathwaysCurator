@@ -72,7 +72,7 @@ public class InteractionTests {
 		Test test = new Test("InteractionTests", "noMetaboliteToNonMetaboliteConversions", "No metabolite to non-metabolite conversions", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("interactions/noMetaboliteNonMetaboliteConversions.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "pathway");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		Set<String> allowedProteinProducts = new HashSet<String>();
             InteractionTests.addIdentifiersOrg(allowedProteinProducts, "identifiers.org/uniprot/H9ZYJ2"); // theoredoxin, e.g. WP3580
@@ -109,7 +109,7 @@ public class InteractionTests {
 		Test test = new Test("InteractionTests", "noNonMetaboliteToMetaboliteConversions", "No non-metabolite to metabolite conversions", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("interactions/noNonMetaboliteMetaboliteConversions.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "pathway");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		Set<String> allowedProducts = new HashSet<String>();
 		    InteractionTests.addIdentifiersOrg(allowedProducts, "identifiers.org/hmdb/HMDB04246"); // from KNG1, e.g. in WP
@@ -164,7 +164,7 @@ public class InteractionTests {
 		Test test = new Test("InteractionTests", "noGeneProteinConversions", "Possibly wrong MIM type for Gene-Protein conversions", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("interactions/noGeneProteinConversions.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "pathway");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		Set<String> allowedProteinSubstrates = new HashSet<String>();
 		    InteractionTests.addIdentifiersOrg(allowedProteinSubstrates, "identifiers.org/uniprot/P0DTD1"); // SARS-CoV-2 main protease
@@ -192,7 +192,7 @@ public class InteractionTests {
 		Test test = new Test("InteractionTests", "nonNumericIDs");
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("interactions/nonNumericRhea.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -221,7 +221,7 @@ public class InteractionTests {
 		Test test = new Test("InteractionTests", "incorrectKEGGIdentifiers");
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("interactions/keggIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -249,7 +249,7 @@ public class InteractionTests {
 		Test test = new Test("InteractionTests", "interactionsWithLabels", "Interactions with Labels", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("interactions/interactionsWithLabels.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -285,7 +285,7 @@ public class InteractionTests {
 		Test test = new Test("InteractionTests", "UnconnectedPoints", "Interactions with unconnected points", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("interactions/interactionsWithUnconnectedPoints.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = table.getRowCount();
@@ -307,7 +307,7 @@ public class InteractionTests {
 		Test test = new Test("InteractionTests", "possibleTranslocations", "Possible MIM translocation", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("interactions/possibleTranslocations.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		Set<String> allowedInNonTranslocation = new HashSet<String>();
 		allowedInNonTranslocation.add("https://identifiers.org/chebi/CHEBI:17984"); // Acyl-CoA (n-2)
@@ -344,7 +344,7 @@ public class InteractionTests {
 		Test test = new Test("InteractionTests", "noProteinProteinConversions", "Protein converted into another protein", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("interactions/noProteinProteinConversions.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "pathway");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		Set<String> allowedProteinSubstrates = new HashSet<String>();
 		allowedProteinSubstrates.add("https://identifiers.org/uniprot/P0DTD1"); // SARS-CoV-2 main protease
@@ -379,7 +379,7 @@ public class InteractionTests {
 		Test test = new Test("InteractionTests", "regulatedInteractionsNotInWPRDF", "Regulated interactions with missing data node identifier", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("interactions/regulatedInteractionsNotInWPRDF.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		// an interaction can have more than one regulator and more than one data node without identifier
 		Map<String,String> homepages = new LinkedHashMap<>();
@@ -413,7 +413,7 @@ public class InteractionTests {
 		Test test = new Test("InteractionTests", "mixedArrowHeads", "Reactions with different arrowheads", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("interactions/mixedArrowHeads.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		// a reaction can have more than one line with a different arrowhead
 		Map<String,String> reactions = new LinkedHashMap<>();

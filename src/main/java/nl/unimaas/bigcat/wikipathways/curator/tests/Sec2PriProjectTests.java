@@ -66,7 +66,7 @@ public class Sec2PriProjectTests {
 		// Getting the data
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/allHGNCIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -99,7 +99,7 @@ public class Sec2PriProjectTests {
 		// Getting the data
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/allHGNCAccessionIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -133,7 +133,7 @@ public class Sec2PriProjectTests {
 		if (deprecated4.size() == 0) return assertions; // data file did not load, so no fails. the file is large and doesn't fit the repo
 		
 		String sparql = ResourceHelper.resourceAsString("genes/allEntrezGenesIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -167,7 +167,7 @@ public class Sec2PriProjectTests {
 		if (deprecated1.size() == 0) return assertions; // data file did not load, so no fails. the file is large and doesn't fit the repo
 		
 		String sparql = ResourceHelper.resourceAsString("metabolite/allChEBIIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -202,7 +202,7 @@ public class Sec2PriProjectTests {
 		if (deprecated5.size() == 0) return assertions; // data file did not load, so no fails. the file is large and doesn't fit the repo
 		
 		String sparql = ResourceHelper.resourceAsString("metabolite/allHMDBIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
@@ -236,7 +236,7 @@ public class Sec2PriProjectTests {
 		if (deprecated6.size() == 0) return assertions; // data file did not load, so no fails. the file is large and doesn't fit the repo
 		
 		String sparql = ResourceHelper.resourceAsString("proteins/allUniProtIdentifiers.rq");
-		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
+		StringMatrix table = helper.sparql(sparql);
 		assertions.add(new AssertNotNull(test, table));
 		String errors = "";
 		int errorCount = 0;
