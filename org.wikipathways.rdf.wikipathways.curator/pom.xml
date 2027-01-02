@@ -2,12 +2,15 @@
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
   <modelVersion>4.0.0</modelVersion>
-  <groupId>org.wikipathways.rdf</groupId>
+  <parent>
+    <groupId>org.wikipathways.rdf</groupId>
+    <artifactId>wikipathways.curator.parent</artifactId>
+    <version>2-SNAPSHOT</version>
+  </parent>
+
   <artifactId>wikipathways.curator</artifactId>
-  <version>2-SNAPSHOT</version>
 
   <properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <junit5.jupiter.version>5.10.1</junit5.jupiter.version>
     <junit5.excludeGroups>outdated,allonly</junit5.excludeGroups>
     <junit5.groups></junit5.groups>
