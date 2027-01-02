@@ -1,4 +1,4 @@
-# Water chemical formula can use Unicode
+# Oxygen chemical formula can use Unicode
 
 This test checks for labels of oxygen data nodes which can use [Unicode](https://en.wikipedia.org/wiki/Unicode_subscripts_and_superscripts#Superscripts_and_subscripts_block).
 
