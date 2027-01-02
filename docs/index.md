@@ -114,7 +114,7 @@ have such a page yet.
 * `noMetaboliteToNonMetaboliteConversions`: [No metabolite to non-metabolite conversions](InteractionTests/noMetaboliteToNonMetaboliteConversions.md)
 * `nonNumericIDs`: [Non-numeric identifiers](InteractionTests/nonNumericIDs.md)
 * `noNonMetaboliteToMetaboliteConversions`: [No non-metabolite to metabolite conversions](InteractionTests/noNonMetaboliteToMetaboliteConversions.md)
-* `noProteinProteinConversions`: Protein converted into another protein
+* `noProteinProteinConversions`: [Protein converted into another protein](InteractionTests/noProteinProteinConversions.md)
 * `possibleTranslocations`: [Possible MIM translocation](InteractionTests/possibleTranslocations.md)
 * `regulatedInteractionsNotInWPRDF`: [Regulated interactions with missing data node identifier](InteractionTests/regulatedInteractionsNotInWPRDF.md)
 
@@ -221,7 +221,7 @@ have such a page yet.
 * `outdatedHGNCSymbol`: [HGNC Symbol has been retracted](Sec2PriProjectTests/outdatedHGNCSymbol.md)
 * `outdatedHMDBIdentifiers`: [HMDB identifier has been retracted](Sec2PriProjectTests/outdatedHMDBIdentifiers.md)
 * `outdatedNCBIIdentifiers`: [NCBI Gene identifier has been retracted](Sec2PriProjectTests/outdatedNCBIIdentifiers.md)
-* `outdatedUniProtKBIdentifiers2`: [UniProtKB identifier has been retracted](Sec2PriProjectTests/outdatedUniProtKBIdentifiers.md)
+* `outdatedUniProtKBIdentifiers2`: [UniProtKB identifier has been retracted](Sec2PriProjectTests/outdatedUniProtKBIdentifiers2.md)
 
 ## UnicodeTests
 
