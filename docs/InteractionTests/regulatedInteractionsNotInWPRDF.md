@@ -1,9 +1,9 @@
-# Regulated interactions that are not in the WPRDF
+# Regulated interactions with missing data node identifier
 
 In an enzymatic reaction, one interaction connects the metabolites, and a second interaction connects the
 enzyme to an anchor on the first. A `DataNode` without an identifier is not included in the WPRDF. If the
-first interaction has such a `DataNode`, it can be left out of the WPRDF too, or have no participants. The
-second interaction then has nothing to act on.
+first interaction has such a `DataNode`, it is left out of the WPRDF. The second interaction then has
+nothing to act on.
 
 ## Why does this fail show up?
 

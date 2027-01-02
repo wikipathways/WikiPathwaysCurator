@@ -379,7 +379,7 @@ public class InteractionTests {
 	}
 
 	public static List<IAssertion> regulatedInteractionsNotInWPRDF(SPARQLHelper helper, String format) throws Exception {
-		Test test = new Test("InteractionTests", "regulatedInteractionsNotInWPRDF", "Regulated interactions missing in the WPRDF", true);
+		Test test = new Test("InteractionTests", "regulatedInteractionsNotInWPRDF", "Regulated interactions with missing data node identifier", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("interactions/regulatedInteractionsNotInWPRDF.rq");
 		StringMatrix table = SPARQLHelper.classicify(helper.sparql(sparql), "homepage");
