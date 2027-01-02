@@ -5,6 +5,13 @@
 This code base runs a number of SPARQL queries wrapped in JUnit files to detect
 issues in the GPML content, by assessing the WPRDF.
 
+The repository is a Maven project with a parent `pom.xml` in the main folder and one
+module:
+
+* `org.wikipathways.rdf.wikipathways.curator/`: the tests and the SPARQL queries they use
+
+The documentation of the tests is in the `docs/` folder.
+
 ## License
 
 MIT license
@@ -13,11 +20,13 @@ MIT license
 
 First, you need to copy WikiPathways RDF file into a local folder, e.g.
 `/tmp/doesntexist/`, and then you can run the tests with by setting a few
-options:
+options. Run all `mvn` commands in the main folder:
 
 ```shell
 mvn install -DOPSWPRDF=/tmp/doesntexist -DSUBSETPREFIX=wp9
 ```
+
+This also creates the jar file, in `org.wikipathways.rdf.wikipathways.curator/target/`.
 
 Or run a specific test:
 
