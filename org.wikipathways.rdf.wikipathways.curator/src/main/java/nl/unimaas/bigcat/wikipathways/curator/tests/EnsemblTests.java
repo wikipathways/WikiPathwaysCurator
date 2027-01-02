@@ -58,7 +58,8 @@ public class EnsemblTests {
 	}
 
 	public static List<IAssertion> outdatedIdentifiers(SPARQLHelper helper) throws Exception {
-		Test test = new Test("EnsemblTests", "outdatedIdentifiers");
+		Test test = new Test("EnsemblTests", "outdatedIdentifiers",
+			"Outdated Ensembl identifiers", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/allEnsemblIdentifiers.rq");
 		StringMatrix table = helper.sparql(sparql);
@@ -82,7 +83,8 @@ public class EnsemblTests {
 	}
 
 	public static List<IAssertion> wrongEnsemblIDForHumanSpecies(SPARQLHelper helper) throws Exception {
-		Test test = new Test("EnsemblTests", "wrongEnsemblIDForHumanSpecies");
+		Test test = new Test("EnsemblTests", "wrongEnsemblIDForHumanSpecies",
+			"Ensembl identifiers for the wrong species in a human pathway", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/ensemblGenesWrongSpecies_Human.rq");
 		StringMatrix table = helper.sparql(sparql);
@@ -113,7 +115,8 @@ public class EnsemblTests {
 	}
 
 	public static List<IAssertion> wrongEnsemblIDForRatSpecies(SPARQLHelper helper) throws Exception {
-		Test test = new Test("EnsemblTests", "wrongEnsemblIDForRatSpecies");
+		Test test = new Test("EnsemblTests", "wrongEnsemblIDForRatSpecies",
+			"Ensembl identifiers for the wrong species in a rat pathway", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/ensemblGenesWrongSpecies_Rat.rq");
 		StringMatrix table = helper.sparql(sparql);
@@ -130,7 +133,8 @@ public class EnsemblTests {
 	}
 
 	public static List<IAssertion> wrongEnsemblIDForCowSpecies(SPARQLHelper helper) throws Exception {
-		Test test = new Test("EnsemblTests", "wrongEnsemblIDForCowSpecies");
+		Test test = new Test("EnsemblTests", "wrongEnsemblIDForCowSpecies",
+			"Ensembl identifiers for the wrong species in a cow pathway", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/ensemblGenesWrongSpecies_Cow.rq");
 		StringMatrix table = helper.sparql(sparql);
@@ -147,7 +151,8 @@ public class EnsemblTests {
 	}
 
 	public static List<IAssertion> wrongEnsemblIDForMouseSpecies(SPARQLHelper helper) throws Exception {
-		Test test = new Test("EnsemblTests", "wrongEnsemblIDForMouseSpecies");
+		Test test = new Test("EnsemblTests", "wrongEnsemblIDForMouseSpecies",
+			"Ensembl identifiers for the wrong species in a mouse pathway", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/ensemblGenesWrongSpecies_Mouse.rq");
 		StringMatrix table = helper.sparql(sparql);

@@ -87,7 +87,8 @@ public class GeneTests {
 	}
 	
 	public static List<IAssertion> affyProbeIdentifiersNotCorrect(SPARQLHelper helper) throws Exception {
-		Test test = new Test("GeneTests", "affyProbeIdentifiersNotCorrect");
+		Test test = new Test("GeneTests", "affyProbeIdentifiersNotCorrect",
+			"Affymetrix probe identifiers that do not look right", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/allAffyProbeIdentifiers.rq");
 		StringMatrix table = helper.sparql(sparql);
@@ -121,7 +122,8 @@ public class GeneTests {
 	}
 	
 	public static List<IAssertion> outdatedIdentifiers(SPARQLHelper helper) throws Exception {
-		Test test = new Test("GeneTests", "outdatedIdentifiers");
+		Test test = new Test("GeneTests", "outdatedIdentifiers",
+			"Outdated HGNC symbols", true);
 		// Getting the data
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/allHGNCIdentifiers.rq");
@@ -147,7 +149,8 @@ public class GeneTests {
 	}
 
 	public static List<IAssertion> numericHGNCIDs(SPARQLHelper helper) throws Exception {
-		Test test = new Test("GeneTests", "numericHGNCIDs");
+		Test test = new Test("GeneTests", "numericHGNCIDs",
+			"HGNC symbol is a number", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/allHGNCIdentifiers.rq");
 		StringMatrix table = helper.sparql(sparql);
@@ -177,7 +180,8 @@ public class GeneTests {
 	}
 
 	public static List<IAssertion> nonNumericHGNCAccessionNumbers(SPARQLHelper helper) throws Exception {
-		Test test = new Test("GeneTests", "nonNumericHGNCAccessionNumbers");
+		Test test = new Test("GeneTests", "nonNumericHGNCAccessionNumbers",
+			"HGNC accession number is not a number", true);
 		List<IAssertion> assertions = new ArrayList<>();
 		String sparql = ResourceHelper.resourceAsString("genes/allHGNCAccessionNumbers.rq");
 		StringMatrix table = helper.sparql(sparql);
